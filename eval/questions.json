@@ -1,0 +1,12 @@
+[
+  {
+    "question": "REPLACE: a question whose answer is on a specific page of your sample PDF",
+    "answerable": true,
+    "expected_file": "your-file.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "REPLACE: a question that your PDF does NOT answer (e.g. unrelated topic)",
+    "answerable": false
+  }
+]
