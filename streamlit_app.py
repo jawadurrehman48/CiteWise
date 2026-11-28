@@ -40,12 +40,6 @@ SID = st.session_state.sid
 
 st.title("📄 Document Q&A with citations")
 st.caption("Upload PDFs, ask questions, and see exactly which page each answer came from.")
-st.info(
-    "Demo app: documents are private to your session and not kept long-term. "
-    "Please don't upload confidential files.",
-    icon="ℹ️",
-)
-
 # ---------- Sidebar ----------
 with st.sidebar:
     st.header("Documents")

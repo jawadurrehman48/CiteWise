@@ -17,7 +17,7 @@ If the answer isn't in the documents, the bot says so instead of guessing.
 
 ## Architecture
 ```
-PDF -> pypdf (page by page) -> chunks (800 chars, 150 overlap, keep file+page)
+PDF -> pdfplumber (tables + text; pypdf fallback) -> chunks (800 chars, 150 overlap, keep file+page)
     -> embeddings (all-MiniLM-L6-v2) -> Chroma (cosine)
 
 Question -> embed -> top-5 chunks -> distance check -> LLM (answer only from context)
@@ -52,8 +52,7 @@ Results on my test set (`eval/questions.json`, N questions over [your sample PDF
 Run: `python -m eval.run_eval`
 
 ## Known limitations
-- Scanned PDFs need OCR (not included)
-- Tables may extract poorly
+- Table extraction uses pdfplumber; complex or scanned tables may still extract imperfectly. Scanned PDFs need OCR (not included).
 - Fixed-size chunking; semantic chunking and reranking are possible upgrades
 
 ## Tech stack
